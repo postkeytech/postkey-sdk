@@ -1,0 +1,25 @@
+{
+  "name": "postkey-sdk",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Post-quantum security layer for wallets, dApps and blockchains.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "clean": "node scripts/clean.mjs",
+    "build": "npm run clean && tsc -b && rollup -c",
+    "typecheck": "tsc -b && tsc -p tsconfig.test.json",
+    "test": "vitest run",
+    "check": "npm run build && npm run typecheck && npm test"
+  },
+  "devDependencies": {
+    "rollup": "^5.2.1",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}

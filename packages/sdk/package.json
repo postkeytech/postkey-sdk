@@ -1,0 +1,12 @@
+{
+  "name": "@postkey/sdk",
+  "version": "0.0.0",
+  "private": true,
+  "description": "The public entry point: import { Postkey } from @postkey/sdk.",
+  "type": "module",
+  "sideEffects": false,
+  "engines": { "node": ">=22" },
+  "exports": { ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" } },
+  "files": ["dist"],
+  "dependencies": { "@postkey/core": "0.0.0", "@postkey/crypto": "0.0.0", "@postkey/providers": "0.0.0", "@postkey/wallet": "0.0.0" }
+}

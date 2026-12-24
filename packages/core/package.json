@@ -1,0 +1,12 @@
+{
+  "name": "@postkey/core",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Contracts shared by every package: algorithms, keys, signatures and the algorithm registry.",
+  "type": "module",
+  "sideEffects": false,
+  "engines": { "node": ">=22" },
+  "exports": { ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" } },
+  "files": ["dist"],
+  "dependencies": { "@postkey/utils": "0.0.0" }
+}

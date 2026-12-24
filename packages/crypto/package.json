@@ -1,0 +1,12 @@
+{
+  "name": "@postkey/crypto",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Adapters around existing post-quantum implementations. The only package allowed to import one.",
+  "type": "module",
+  "sideEffects": false,
+  "engines": { "node": ">=22" },
+  "exports": { ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" } },
+  "files": ["dist"],
+  "dependencies": { "@postkey/core": "0.0.0", "@postkey/utils": "0.0.0" }
+}

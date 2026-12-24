@@ -1,0 +1,12 @@
+{
+  "name": "@postkey/utils",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Byte encoding, secure randomness and errors shared by every Postkey package.",
+  "type": "module",
+  "sideEffects": false,
+  "engines": { "node": ">=22" },
+  "exports": { ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" } },
+  "files": ["dist"],
+  "dependencies": {}
+}
