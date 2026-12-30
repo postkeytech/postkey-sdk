@@ -2,9 +2,9 @@
 
 Postkey is a universal post-quantum security layer. It integrates with existing wallets, applications and blockchain infrastructure, so developers can adopt post-quantum cryptography through one TypeScript SDK while keeping their current stack.
 
-**Status: in active development.** The workspace and foundation package are complete, and the algorithm registry is next. Every feature below is labelled **Available**, **Upcoming** or **Planned**.
+**Status: in active development.** The foundation and the algorithm registry are complete, and the post-quantum adapters are next. Every feature below is labelled **Available**, **Upcoming** or **Planned**.
 
-[Website](https://www.postkey.tech) · [Project structure](docs/structure.md) · [Security policy](SECURITY.md)
+[Website](https://www.postkey.tech) · [Architecture](docs/architecture.md) · [Project structure](docs/structure.md) · [Security policy](SECURITY.md)
 
 ## Why Postkey
 
@@ -20,9 +20,10 @@ Postkey is a universal post-quantum security layer. It integrates with existing 
 | --- | --- | --- |
 | Secure randomness | Platform-backed entropy that fails closed | Available |
 | Encoding and typed errors | Strict byte handling, with key material kept out of error messages | Available |
-| Algorithm registry | Add or swap algorithms with `registerAlgorithm()` | Upcoming |
-| Key generation | Post-quantum keypairs, with import and public key export | Planned |
-| Signing and verification | Messages and transactions | Planned |
+| Algorithm registry | Add or swap algorithms with `registerAlgorithm()`, with every input and output checked | Available |
+| Key generation | Post-quantum keypairs, with import and public key export | Upcoming |
+| Message signing and verification | Post-quantum signatures through one interface | Upcoming |
+| Transaction signing | Sign and verify transactions | Planned |
 | Hybrid signatures | ECDSA and ML-DSA together | Planned |
 | Key rotation and migration | A staged path from existing keys | Planned |
 | Wallet scanning | Risk score, key exposure and upgrade guidance in code | Planned |
@@ -36,8 +37,8 @@ Postkey is a set of focused packages. Dependencies flow in one direction, and al
 | Package | Responsibility | Status |
 | --- | --- | --- |
 | `@postkey/utils` | Encoding, secure randomness and errors | Available |
-| `@postkey/core` | Shared contracts and the algorithm registry | Upcoming |
-| `@postkey/crypto` | Adapters around established cryptographic implementations | Planned |
+| `@postkey/core` | Shared contracts and the algorithm registry | Available |
+| `@postkey/crypto` | Adapters around established cryptographic implementations | Upcoming |
 | `@postkey/wallet` | Keys, signing, rotation, migration and wallet connections | Planned |
 | `@postkey/providers` | Chain definitions and network access | Planned |
 | `@postkey/sdk` | The unified `Postkey` API | Planned |
@@ -86,9 +87,9 @@ const valid = await wallet.verify(message, signature);
 
 | Algorithm | Standard | Type | Status |
 | --- | --- | --- | --- |
-| ML-DSA | NIST FIPS 204 | Lattice-based | Planned |
-| SLH-DSA | NIST FIPS 205 | Hash-based | Planned |
-| Falcon | FN-DSA, NIST standard in progress | Lattice-based | Planned, experimental |
+| ML-DSA | NIST FIPS 204 | Lattice-based | Upcoming |
+| SLH-DSA | NIST FIPS 205 | Hash-based | Upcoming |
+| Falcon | FN-DSA, NIST standard in progress | Lattice-based | Upcoming, experimental |
 | ECDSA + ML-DSA | Hybrid | Classical and post-quantum | Planned |
 
 Postkey builds on established implementations through adapters, starting with the cryptography built into Node.js and modern browsers.
@@ -113,8 +114,8 @@ Postkey signatures are designed to work alongside each network's own transaction
 
 - [x] Workspace, build system and test setup
 - [x] Encoding, secure randomness and typed errors
-- [ ] Algorithm registry and shared contracts (upcoming)
-- [ ] ML-DSA, SLH-DSA and Falcon adapters
+- [x] Algorithm registry and shared contracts
+- [ ] ML-DSA, SLH-DSA and Falcon adapters (upcoming)
 - [ ] Secure key generation and signature verification
 - [ ] Hybrid signatures
 - [ ] Wallet SDK with key rotation and migration tools
@@ -129,6 +130,7 @@ On the longer-term roadmap: account abstraction support, ZK integrations and cha
 
 Security shapes the architecture from the first package:
 
+- The registry checks every algorithm it loads, and never replaces one or falls back silently.
 - Cryptography is isolated behind adapters and built on established implementations.
 - Randomness comes from the platform's secure generator and fails closed.
 - Error messages keep key material and rejected values private.
